@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { format } from 'date-fns';
 import { toTagSlug } from '../../util/tags';
-import { postTitleTransitionName } from '../../util/viewTransitions';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -26,7 +25,6 @@ const {
       data-analytics-event="blog_post_click"
       data-analytics-label={post.data.slug}
       data-analytics-surface={analyticsSurface}
-      style={`view-transition-name: ${postTitleTransitionName(post.data.slug)}`}
     >
       {post.data.title}
     </a>

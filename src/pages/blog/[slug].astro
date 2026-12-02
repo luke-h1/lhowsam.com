@@ -7,7 +7,6 @@ import ArticleLayout from '../../components/layout/ArticleLayout.astro';
 import { siteConfig } from '../../config/site';
 import { absoluteUrl, withBrand } from '../../util/seo';
 import { toTagSlug } from '../../util/tags';
-import { postTitleTransitionName } from '../../util/viewTransitions';
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) =>
@@ -91,7 +90,6 @@ const structuredData = [
   canonicalURL={canonicalURL}
   structuredData={structuredData}
   readingProgress
-  transitionName={postTitleTransitionName(post.data.slug)}
 >
   <Fragment slot="headerExtras">
     {
