@@ -24,6 +24,7 @@ interface Props {
   structuredData?: object | object[];
   updatedAt?: Date;
   readingProgress?: boolean;
+  transitionName?: string;
 }
 
 const {
@@ -39,6 +40,7 @@ const {
   structuredData,
   updatedAt,
   readingProgress = false,
+  transitionName,
 } = Astro.props;
 
 const hasToc = headings.some(h => h.depth >= 2 && h.depth <= 4);
@@ -69,6 +71,7 @@ const hasToc = headings.some(h => h.depth >= 2 && h.depth <= 4);
             class="post-title"
             data-testid="article-title"
             tabindex={readingProgress ? -1 : undefined}
+            style={transitionName && `view-transition-name: ${transitionName}`}
           >
             {title}
           </h1>
