@@ -9,6 +9,7 @@ import SocialLinks from '../components/ui/SocialLinks.astro';
 import { siteConfig } from '../config/site';
 import { sortProjects } from '../util/projects';
 import { absoluteUrl } from '../util/seo';
+import { postTitleTransitionName } from '../util/viewTransitions';
 import { format } from 'date-fns';
 import lukeImage from '../assets/luke.png';
 
@@ -106,6 +107,7 @@ const structuredData = [
                 data-analytics-event="blog_post_click"
                 data-analytics-label={post.data.slug}
                 data-analytics-surface="home_recent_posts"
+                style={`view-transition-name: ${postTitleTransitionName(post.data.slug)}`}
               >
                 {post.data.title}
               </a>
